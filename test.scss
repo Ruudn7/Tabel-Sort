@@ -1,0 +1,26 @@
+[gis-theme~="colors-esanepid"] {
+  --font-size-xl: 1.5rem;
+}
+
+@mixin heading(
+  $size,
+  $weight: var(--font-weight-bold),
+  $lh: var(--font-line-height-compact),
+  $mb: var(--header-margin-bottom),
+  $uppercase: false
+) {
+  font-size: $size;
+  line-height: $lh;
+  font-weight: $weight;
+  margin-bottom: $mb;
+
+  @if $uppercase == true {
+    text-transform: var(--font-transform-uppercase);
+  }
+}
+
+[gis-theme~="colors-esanepid"] {
+  h3, .gis-ui-header-h3 {
+    @include heading(var(--font-size-xl));
+  }
+}
